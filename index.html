@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cecília, ez neked szól ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bor:#4a0d24;--malna:#c2184b;--rozsa:#f48fb1;--pir:#ffd9e4;--papir:#fff8f9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 35%,#a3174a,var(--bor) 70%);font-family:'Cormorant Garamond',Georgia,serif;color:var(--bor);display:grid;place-items:center;perspective:1400px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.script{font-family:'Dancing Script',cursive}
+button{font:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid #fff;outline-offset:6px}
+
+#start{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:28px;color:var(--pir);font-size:1.35rem;z-index:2;transition:transform .6s ease-in,opacity .1s .55s}
+#start svg{width:min(52vw,210px);filter:drop-shadow(0 12px 30px #ff4f8b88);animation:dobban 1.4s ease-in-out infinite}
+#start.flip{transform:rotateY(90deg) scale(1.15);opacity:0;pointer-events:none}
+@keyframes dobban{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.09)}28%{transform:scale(1.02)}}
+
+#card{grid-area:1/1;position:relative;width:min(88vw,370px);height:min(84vh,560px);transform-style:preserve-3d;transform:rotateY(-90deg);visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#card.show{visibility:visible;transform:none}
+.page,.cover,.face{position:absolute;inset:0;border-radius:14px}
+.page{background:var(--papir);box-shadow:0 30px 60px #0006;display:flex;flex-direction:column;justify-content:safe center;align-items:center;text-align:center;padding:24px;gap:clamp(8px,1.8vh,16px);font-size:clamp(.95rem,2.2vh,1.15rem);line-height:1.4;overflow-y:auto}
+.page::before{content:"";position:absolute;inset:10px;border:1px solid var(--rozsa);border-radius:8px;pointer-events:none}
+h1{font-size:clamp(2.1rem,6vh,3rem);color:var(--malna);line-height:1.1}
+ul{list-style:none;font-weight:600;font-size:1.05em;line-height:1.7}
+.datum{background:var(--pir);border-radius:99px;padding:6px 20px;font-weight:600}
+.alairas{font-size:1.6em;color:var(--malna)}
+.cover{transform-style:preserve-3d;transform-origin:left center;transform:translateZ(2px);transition:transform 1.5s cubic-bezier(.65,0,.3,1),opacity .5s 1.2s}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.front{background:linear-gradient(150deg,#e83e74,#9c0f3f);color:#fff;font-size:3rem}
+.back{background:var(--pir);transform:rotateY(180deg);color:var(--malna);font-size:4rem}
+#card.open .cover{transform:translateZ(2px) rotateY(-165deg);opacity:0;pointer-events:none}
+
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;background:#fff3;color:#fff;font-size:1.3rem;z-index:3}
+#mute[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="ho"></canvas>
+
+<button id="start" class="script" aria-label="Meghívó kinyitása">
+  <svg viewBox="0 0 100 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#d1124b"/></linearGradient></defs><path fill="url(#g)" d="M50 88C20 66 3 49 3 28 3 13 14 3 28 3c10 0 18 6 22 14C54 9 62 3 72 3c14 0 25 10 25 25 0 21-17 38-47 60z"/></svg>
+  <span>Tap</span>
+</button>
+
+<main id="card">
+  <section class="page" aria-live="polite">
+    <h1 class="script">Dear lil C :)</h1>
+    <p>Szeretnélek elhívni egy exkluzív randira velem (Gergő „Unc at 19”, ha nem lennék meg ;)). Az alábbiakban láthatod a lehetséges programokat:</p>
+    <p class="datum">December 15., kedd</p>
+    <ul>
+      <li>⛸️ Jégkorcsolyázás</li>
+      <li>🎄 Közös karácsonyivásár-nézés</li>
+      <li>🍽️ Romantikus ebéd / amikor megéhezünk</li>
+      <li>✨ Minden egyéb spontán dolog :)</li>
+    </ul>
+    <p><em>Ha tetszett a meghívó, kérlek, nyomj egy lájkot, és ne felejts el feliratkozni.</em></p>
+    <p class="script alairas">Gergő ♥</p>
+  </section>
+  <div class="cover" aria-hidden="true">
+    <div class="face front script"><span>♥</span><span>Neked</span></div>
+    <div class="face back">♥</div>
+  </div>
+</main>
+
+<!-- ZENE: másold a fájlt az index.html mellé "zene.mp3" néven -->
+<audio id="zene" src="zene.mp3" loop preload="auto"></audio>
+<button id="mute" aria-label="Zene ki/be" hidden>🔊</button>
+
+<script>
+const $=id=>document.getElementById(id);
+const zene=$('zene'), mute=$('mute');
+
+$('start').addEventListener('click',()=>{
+  // A lejátszásnak közvetlenül a koppintásból kell indulnia (mobil böngészők)
+  zene.volume=0.7;
+  zene.play().then(()=>mute.hidden=false).catch(()=>{});
+  $('start').classList.add('flip');
+  setTimeout(()=>$('card').classList.add('show'),600);
+  setTimeout(()=>$('card').classList.add('open'),1500);
+},{once:true});
+
+mute.onclick=()=>{
+  zene.muted=!zene.muted;
+  mute.textContent=zene.muted?'🔇':'🔊';
+};
+
+// Hóesés
+const c=$('ho'), x=c.getContext('2d');
+const meret=()=>{c.width=innerWidth;c.height=innerHeight};
+meret(); addEventListener('resize',meret);
+const pelyhek=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.8,v:Math.random()*.0008+.0004}));
+(function rajz(t){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='#ffffff99';
+  for(const p of pelyhek){
+    p.y=(p.y+p.v)%1;
+    x.beginPath();
+    x.arc(p.x*c.width+Math.sin(t/1200+p.r*9)*12,p.y*c.height,p.r,0,7);
+    x.fill();
+  }
+  requestAnimationFrame(rajz);
+})(0);
+</script>
+</body>
+</html>
