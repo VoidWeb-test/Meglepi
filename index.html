@@ -79,7 +79,7 @@ const zene=$('zene'), mute=$('mute');
 
 $('start').addEventListener('click',()=>{
   // A lejátszásnak közvetlenül a koppintásból kell indulnia (mobil böngészők)
-  zene.volume=0.4;
+  zene.volume=0.1;
   zene.play().then(()=>mute.hidden=false).catch(()=>{});
   $('start').classList.add('flip');
   setTimeout(()=>$('card').classList.add('show'),600);
